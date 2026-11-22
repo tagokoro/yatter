@@ -21,7 +21,7 @@ export function HeaderNav() {
         <span className="text-sm text-gray-600">@{user.username}</span>
         <button
           type="button"
-          className="rounded-full bg-blue-500 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-600"
+          className="py-1.5 px-4 text-sm font-medium text-white bg-blue-500 rounded-full hover:bg-blue-600"
           onClick={handleLogout}
         >
           ログアウト
@@ -33,8 +33,14 @@ export function HeaderNav() {
   return (
     <Header>
       <Link
+        href="/signup"
+        className="py-1.5 px-4 text-sm font-medium text-gray-600 rounded-full hover:bg-gray-50"
+      >
+        新規登録
+      </Link>
+      <Link
         href="/login"
-        className="rounded-full px-4 py-1.5 text-sm font-medium text-blue-500 hover:bg-blue-50"
+        className="py-1.5 px-4 text-sm font-medium text-blue-500 rounded-full hover:bg-blue-50"
       >
         ログイン
       </Link>

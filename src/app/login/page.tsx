@@ -5,53 +5,54 @@
 import { useAuth } from "@/auth/AuthProvider";
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
 export default function Page() {
-    const { login } = useAuth();
-    const router = useRouter();
+  const { login } = useAuth();
+  const router = useRouter();
 
   // username / password は useState で持つ
-  const[username,setUsername] = useState("");
-  const[password,setPassword] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
 
-  const handleSubmit = async(e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if(username == "" || password == ""){
-        alert("ユーザー名またはパスワードが空です。");
-        return;
+    if (username == "" || password == "") {
+      alert("ユーザー名またはパスワードが空です。");
+      return;
     }
     const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/auth/login`,
-        {
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/auth/login`,
+      {
         method: "POST",
         headers: {
-            "Content-Type": "application/json",
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
-            username,
-            password,
+          username,
+          password,
         }),
-        }
+      }
     );
 
-    if(!res.ok){
-        alert("ユーザー名またはパスワードが異なります。");
-        return;
+    if (!res.ok) {
+      alert("ユーザー名またはパスワードが異なります。");
+      return;
     }
 
     const data = (await res.json()) as { username: string };
     try {
-        await login(username, password);
-        router.push("/");
+      await login(username, password);
+      router.push("/");
     } catch {
-        alert("ログインに失敗しました...")
+      alert("ログインに失敗しました...")
     }
   };
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-sm flex-col justify-center px-4">
-      <h1 className="mb-6 text-center text-2xl font-bold text-gray-900">
+    <div className="flex flex-col justify-center px-4 mx-auto max-w-sm min-h-[calc(100vh-3.5rem)]">
+      <h1 className="mb-6 text-2xl font-bold text-center text-gray-900">
         ログイン
       </h1>
       <form
@@ -74,7 +75,7 @@ export default function Page() {
           <Input
             type="password"
             name="password"
-            placeholder="password" 
+            placeholder="password"
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -84,6 +85,13 @@ export default function Page() {
           ログイン
         </Button>
       </form>
+      <p className="mt-4 text-sm text-center text-gray-600">
+        アカウントがない場合は{" "}
+        <Link href="/signup" className="text-blue-500 hover:underline">
+          新規登録
+        </Link>
+      </p>
+
     </div>
   );
 }

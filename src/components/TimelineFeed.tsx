@@ -71,7 +71,7 @@ export function TimelineFeed({ initialYweets }: TimelineFeedProps) {
                 yweets.map((yweet) => {
                     const isOwn = user?.username === yweet.user.username;
                     return (
-                        <>
+                        <div key={yweet.id}>
                             <YweetCard
                                 key={yweet.id}
                                 username={yweet.user.username}
@@ -86,7 +86,7 @@ export function TimelineFeed({ initialYweets }: TimelineFeedProps) {
                                 onConfirm={handleConfirm}
                                 onCancel={handleCancel}
                             />
-                        </>
+                        </div>
                     )
                 })
             )}

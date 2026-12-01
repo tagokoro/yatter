@@ -1,3 +1,6 @@
+import { underline } from "next/dist/lib/picocolors";
+import Link from "next/link";
+
 type YweetCardProps = {
   username: string;
   content: string;
@@ -21,7 +24,13 @@ export function YweetCard({ username, content, avatarUrl, onDelete }: YweetCardP
         />
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <p className="font-bold text-gray-900">@{username}</p>
+            <Link 
+              href={`/users/${username}`}
+              className="font-bold text-gray-900
+              hover:underline"
+            >
+              @{username}
+            </Link>
             {onDelete && (
               <button
                 type="button"

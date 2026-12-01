@@ -88,7 +88,7 @@ export default function Page() {
       </form>
       <p className="mt-4 text-sm text-center text-gray-600">
         アカウントをお持ちの場合は{" "}
-        <Link href="/signup" className="text-blue-500 hover:underline">
+        <Link href="/login" className="text-blue-500 hover:underline">
           ログイン
         </Link>
       </p>

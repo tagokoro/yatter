@@ -1,4 +1,4 @@
-import { ProfileActionButton } from "@/components/ProfileACtionButton";
+import { ProfileActionButton } from "@/components/ProfileActionButton";
 import { ProfileFeed } from "@/components/ProfileFeed";
 import { Timeline } from "@/components/Timeline";
 import { Yweet } from "@/types/yweet";

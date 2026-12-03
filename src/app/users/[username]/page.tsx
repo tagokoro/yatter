@@ -1,11 +1,15 @@
 import { ProfileActionButton } from "@/components/ProfileActionButton";
 import { ProfileFeed } from "@/components/ProfileFeed";
 import { Timeline } from "@/components/Timeline";
-import { AUTH_COOKIE_KEY, parseUsernameCookieValue, toAuthenticationHeader } from "@/lib/authCookie";
+import {
+  AUTH_COOKIE_KEY,
+  parseUsernameCookieValue,
+  toAuthenticationHeader,
+} from "@/lib/authCookie";
 import { Yweet } from "@/types/yweet";
 import Link from "next/link";
-import { cookies } from "next/headers"
-import { User } from "@/types/user"
+import { cookies } from "next/headers";
+import { User } from "@/types/user";
 import { ProfileHeader } from "@/components/ProfileHeader";
 
 type PageProps = {
@@ -13,9 +17,9 @@ type PageProps = {
 };
 
 type Relationship = {
-    id: number;
-    following: boolean;
-    followed_by: boolean;
+  id: number;
+  following: boolean;
+  followed_by: boolean;
 };
 
 const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -38,58 +42,58 @@ async function getYweetsByUsername(username: string) {
 }
 
 async function getRelationshipsByUsername(username: string) {
-    let isFollowing = false;
-    const cookieStore = await cookies();
-    const loginUsername = parseUsernameCookieValue(
-        cookieStore.get(AUTH_COOKIE_KEY)?.value
-);
-    if(loginUsername && loginUsername !== username) {
-        const res = await fetch(`${baseUrl}/v1/users/relationships?username=${encodeURIComponent(username)}`,
-            {
-                cache: "no-store",
-                headers: {
-                    Authentication: toAuthenticationHeader(loginUsername),
-                },
-            }
-        );
-        if(res.ok){
-            const relationships = (await res.json()) as Relationship[];
-            isFollowing = relationships[0]?.following ?? false;
-        }
+  let isFollowing = false;
+  const cookieStore = await cookies();
+  const loginUsername = parseUsernameCookieValue(
+    cookieStore.get(AUTH_COOKIE_KEY)?.value
+  );
+  if (loginUsername && loginUsername !== username) {
+    const res = await fetch(
+      `${baseUrl}/v1/users/relationships?username=${encodeURIComponent(username)}`,
+      {
+        cache: "no-store",
+        headers: {
+          Authentication: toAuthenticationHeader(loginUsername),
+        },
+      }
+    );
+    if (res.ok) {
+      const relationships = (await res.json()) as Relationship[];
+      isFollowing = relationships[0]?.following ?? false;
     }
-    return isFollowing;
+  }
+  return isFollowing;
 }
 
-export default async function UserPage({params} : PageProps) {
-    const { username } = await params;
-    const [user,yweets,isFollowing] = await Promise.all([
-        getUser(username),
-        getYweetsByUsername(username),
-        getRelationshipsByUsername(username)
-    ]);
-
-    if(!user) {
-        return (
-            <Timeline>
-                <div className="px-4 py-8 text-center">
-                    <p className="text-sm text-gray-500">
-                        ユーザーが見つかりませんでした
-                    </p>
-                    <p className="mt-4">
-                        <Link href="/" className="text-sm text-blue-500 hover:underline">
-                            トップへ戻る
-                        </Link>
-                    </p>
-                </div>
-            </Timeline>
-        )
-    }
+export default async function UserPage({ params }: PageProps) {
+  const { username } = await params;
+  const [user, yweets, isFollowing] = await Promise.all([
+    getUser(username),
+    getYweetsByUsername(username),
+    getRelationshipsByUsername(username),
+  ]);
 
   if (!user) {
     return (
-        <Timeline>
-            <ProfileHeader user={user} initialFollowing={isFollowing} />
-            <ProfileFeed initialYweets={yweets} />
-        </Timeline>
-    )
+      <Timeline>
+        <div className="px-4 py-8 text-center">
+          <p className="text-sm text-gray-500">
+            ユーザーが見つかりませんでした
+          </p>
+          <p className="mt-4">
+            <Link href="/" className="text-sm text-blue-500 hover:underline">
+              トップへ戻る
+            </Link>
+          </p>
+        </div>
+      </Timeline>
+    );
+  }
+
+  return (
+    <Timeline>
+      <ProfileHeader user={user} initialFollowing={isFollowing} />
+      <ProfileFeed initialYweets={yweets} />
+    </Timeline>
+  );
 }

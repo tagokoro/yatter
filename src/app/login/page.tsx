@@ -27,7 +27,7 @@ export default function Page() {
       await login(username, password);
       router.push("/");
     } catch {
-      alert("ログインに失敗しました...")
+      alert("ログインに失敗しました...");
     }
   };
   return (
@@ -35,10 +35,7 @@ export default function Page() {
       <h1 className="mb-6 text-2xl font-bold text-center text-gray-900">
         ログイン
       </h1>
-      <form
-        className="flex flex-col gap-4"
-        onSubmit={handleSubmit}
-      >
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <label className="flex flex-col gap-1 text-sm text-gray-700">
           ユーザー名
           <Input
@@ -71,7 +68,6 @@ export default function Page() {
           新規登録
         </Link>
       </p>
-
     </div>
   );
 }

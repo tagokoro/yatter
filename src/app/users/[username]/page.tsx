@@ -9,8 +9,8 @@ import { User } from "@/types/user"
 import { ProfileHeader } from "@/components/ProfileHeader";
 
 type PageProps = {
-    params: Promise<{ username: string }>;
-}
+  params: Promise<{ username: string }>;
+};
 
 type Relationship = {
     id: number;
@@ -20,21 +20,21 @@ type Relationship = {
 
 const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-async function getUser(username : string) {
-    const res = await fetch(`${baseUrl}/v1/users/${username}`, {
-        cache: "no-store",
-    });
-    if(res.status === 404) return null;
-    if(!res.ok) throw new Error("user fetch failed");
-    return (await res.json()) as User;
+async function getUser(username: string) {
+  const res = await fetch(`${baseUrl}/v1/users/${username}`, {
+    cache: "no-store",
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("user fetch failed");
+  return (await res.json()) as User;
 }
 
 async function getYweetsByUsername(username: string) {
-    const res = await fetch(`${baseUrl}/v1/users/${username}/yweets`, {
-        cache: "no-store",
-    });
-    if(!res.ok)return [] as Yweet[];
-    return (await res.json()) as Yweet[];
+  const res = await fetch(`${baseUrl}/v1/users/${username}/yweets`, {
+    cache: "no-store",
+  });
+  if (!res.ok) return [] as Yweet[];
+  return (await res.json()) as Yweet[];
 }
 
 async function getRelationshipsByUsername(username: string) {
@@ -85,6 +85,7 @@ export default async function UserPage({params} : PageProps) {
         )
     }
 
+  if (!user) {
     return (
         <Timeline>
             <ProfileHeader user={user} initialFollowing={isFollowing} />

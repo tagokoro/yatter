@@ -1,4 +1,3 @@
-
 // src/app/login/page.tsx
 
 "use client";
@@ -47,7 +46,7 @@ export default function Page() {
       await login(username, password);
       router.push("/");
     } catch {
-      alert("新規登録に失敗しました...")
+      alert("新規登録に失敗しました...");
     }
   };
   return (
@@ -55,10 +54,7 @@ export default function Page() {
       <h1 className="mb-6 text-2xl font-bold text-center text-gray-900">
         新規登録
       </h1>
-      <form
-        className="flex flex-col gap-4"
-        onSubmit={handleSubmit}
-      >
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <label className="flex flex-col gap-1 text-sm text-gray-700">
           ユーザー名
           <Input

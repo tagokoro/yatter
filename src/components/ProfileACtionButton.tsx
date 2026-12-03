@@ -4,15 +4,15 @@ import { useAuth } from "@/auth/AuthProvider";
 import { Button } from "./Button";
 
 type ProfileActionButtonProps = {
-    username: string;
+  username: string;
 };
 
-export function ProfileActionButton({ username }: ProfileActionButtonProps){
-    const { user } = useAuth();
+export function ProfileActionButton({ username }: ProfileActionButtonProps) {
+  const { user } = useAuth();
 
-    if(!user || user.username == username) {
-        return null;
-    }
+  if (!user || user.username == username) {
+    return null;
+  }
 
-    return <Button type="button">フォロー</Button>
+  return <Button type="button">フォロー</Button>;
 }

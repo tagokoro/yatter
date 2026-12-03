@@ -3,10 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import { AuthProvider } from "@/auth/AuthProvider";
 import { HeaderNav } from "@/components/HeaderNav";
-import {
-  AUTH_COOKIE_KEY,
-  parseUsernameCookieValue,
-} from "@/lib/authCookie";
+import { AUTH_COOKIE_KEY, parseUsernameCookieValue } from "@/lib/authCookie";
 import "./globals.css";
 
 const geistSans = Geist({

@@ -1,8 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import {
-  AUTH_COOKIE_KEY,
-  parseUsernameCookieValue,
-} from "@/lib/authCookie";
+import { AUTH_COOKIE_KEY, parseUsernameCookieValue } from "@/lib/authCookie";
 
 const GUEST_ONLY_PATHS = new Set(["/login", "/signup"]);
 

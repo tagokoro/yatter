@@ -8,8 +8,14 @@ type YweetCardProps = {
   onDelete?: () => void;
 };
 
-export function YweetCard({ username, content, avatarUrl, onDelete }: YweetCardProps) {
-  const src = avatarUrl && avatarUrl.length > 0 ? avatarUrl : "/avatar-default.svg";
+export function YweetCard({
+  username,
+  content,
+  avatarUrl,
+  onDelete,
+}: YweetCardProps) {
+  const src =
+    avatarUrl && avatarUrl.length > 0 ? avatarUrl : "/avatar-default.svg";
 
   return (
     <article className="border-b border-gray-200 bg-white px-4 py-3">
@@ -23,7 +29,7 @@ export function YweetCard({ username, content, avatarUrl, onDelete }: YweetCardP
         />
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <Link 
+            <Link
               href={`/users/${username}`}
               className="font-bold text-gray-900
               hover:underline"

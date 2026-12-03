@@ -1,4 +1,3 @@
-import { underline } from "next/dist/lib/picocolors";
 import Link from "next/link";
 
 type YweetCardProps = {

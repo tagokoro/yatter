@@ -43,7 +43,6 @@ export default function Page() {
       return;
     }
 
-    const data = (await res.json()) as { username: string };
     try {
       await login(username, password);
       router.push("/");

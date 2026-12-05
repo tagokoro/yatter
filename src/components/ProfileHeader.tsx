@@ -3,17 +3,35 @@
 import { useState } from "react";
 import { ProfileActionButton } from "@/components/ProfileActionButton";
 import type { User } from "@/types/user";
+import { ProfileEditDialog } from "./ProfileEditDialog";
+import { Button } from "./Button";
+import { useAuth } from "@/auth/AuthProvider";
 
 type ProfileHeaderProps = {
   user: User;
   initialFollowing: boolean;
 };
 
-export function ProfileHeader({ user, initialFollowing }: ProfileHeaderProps) {
-  const [followersCount, setFollowersCount] = useState(user.followers_count);
-
+export function ProfileHeader({
+  user,
+  initialFollowing,
+}: ProfileHeaderProps) {
+  const { user: loginUser } = useAuth();
+  const [followersCount, setFollowersCount] = useState(
+    user.followers_count
+  );
+  const [isOpen, setIsOpen] = useState(false);
+  const isLoginUser = loginUser && loginUser.username === user.username;
   function handleFollowChange(following: boolean) {
     setFollowersCount((prev) => (following ? prev + 1 : prev - 1));
+  }
+
+  function handleOpen() {
+    setIsOpen(true);
+  }
+
+  function handleCancel() {
+    setIsOpen(false);
   }
 
   return (
@@ -61,6 +79,16 @@ export function ProfileHeader({ user, initialFollowing }: ProfileHeaderProps) {
           </span>{" "}
           フォロワー
         </p>
+        {isLoginUser && (
+          <>
+            <Button onClick={handleOpen}>プロフィールを編集</Button>
+            <ProfileEditDialog
+              isOpen={isOpen}
+              user={user}
+              onCancel={handleCancel}
+            />
+          </>
+        )}
       </div>
     </div>
   );

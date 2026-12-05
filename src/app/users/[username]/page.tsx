@@ -1,4 +1,3 @@
-import { ProfileActionButton } from "@/components/ProfileActionButton";
 import { ProfileFeed } from "@/components/ProfileFeed";
 import { Timeline } from "@/components/Timeline";
 import {

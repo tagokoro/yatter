@@ -107,7 +107,7 @@ export function ProfileEditDialog({
         <h1 className="text-lg font-bold">プロフィールを編集</h1>
         <form className="grid gap-4 pt-4">
           <label className="relative block cursor-pointer">
-            {user.header ? (
+            {headerPreview ?? user.header ? (
               <img
                 src={headerPreview ?? user.header}
                 alt=""

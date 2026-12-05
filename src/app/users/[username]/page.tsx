@@ -1,22 +1,25 @@
-import { ProfileActionButton } from "@/components/ProfileACtionButton";
+import { ProfileActionButton } from "@/components/ProfileActionButton";
 import { ProfileFeed } from "@/components/ProfileFeed";
 import { Timeline } from "@/components/Timeline";
+import {
+  AUTH_COOKIE_KEY,
+  parseUsernameCookieValue,
+  toAuthenticationHeader,
+} from "@/lib/authCookie";
 import { Yweet } from "@/types/yweet";
 import Link from "next/link";
-
-type User = {
-  id: number;
-  username: string;
-  display_name: string;
-  note: string;
-  avatar: string;
-  header: string;
-  followers_count: number;
-  following_count: number;
-};
+import { cookies } from "next/headers";
+import { User } from "@/types/user";
+import { ProfileHeader } from "@/components/ProfileHeader";
 
 type PageProps = {
   params: Promise<{ username: string }>;
+};
+
+type Relationship = {
+  id: number;
+  following: boolean;
+  followed_by: boolean;
 };
 
 const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -38,11 +41,36 @@ async function getYweetsByUsername(username: string) {
   return (await res.json()) as Yweet[];
 }
 
+async function getRelationshipsByUsername(username: string) {
+  let isFollowing = false;
+  const cookieStore = await cookies();
+  const loginUsername = parseUsernameCookieValue(
+    cookieStore.get(AUTH_COOKIE_KEY)?.value
+  );
+  if (loginUsername && loginUsername !== username) {
+    const res = await fetch(
+      `${baseUrl}/v1/users/relationships?username=${encodeURIComponent(username)}`,
+      {
+        cache: "no-store",
+        headers: {
+          Authentication: toAuthenticationHeader(loginUsername),
+        },
+      }
+    );
+    if (res.ok) {
+      const relationships = (await res.json()) as Relationship[];
+      isFollowing = relationships[0]?.following ?? false;
+    }
+  }
+  return isFollowing;
+}
+
 export default async function UserPage({ params }: PageProps) {
   const { username } = await params;
-  const [user, yweets] = await Promise.all([
+  const [user, yweets, isFollowing] = await Promise.all([
     getUser(username),
     getYweetsByUsername(username),
+    getRelationshipsByUsername(username),
   ]);
 
   if (!user) {
@@ -64,49 +92,8 @@ export default async function UserPage({ params }: PageProps) {
 
   return (
     <Timeline>
-      <div className="border-b border-gray-200">
-        {user.header ? (
-          <img src={user.header} alt="" className="h-36 w-full object-cover" />
-        ) : (
-          <div className="h-36 w-full bg-gray-200" />
-        )}
-        <div className="px-4 pb-4">
-          <img
-            src={
-              user.avatar && user.avatar.length > 0
-                ? user.avatar
-                : "/avatar-default.svg"
-            }
-            alt=""
-            width={80}
-            height={80}
-            className="-mt-10 h-20 w-20 rounded-full border-4 border-white object-cover"
-          />
-          <div className="pt-3">
-            <ProfileActionButton username={user.username} />
-          </div>
-          <p className="mt-2 text-xl font-bold text-gray-900">
-            {user.display_name || `${user.username}`}
-          </p>
-          <p className="text-sm text-gray-500">@{user.username}</p>
-          {user.note ? (
-            <p className="mt-3 whitespace-pre-wrap break-words text-sm text-gray-800">
-              {user.note}
-            </p>
-          ) : null}
-          <p className="mt-3 text-sm text-gray-500">
-            <span className="font-bold text-gray-900">
-              {user.following_count}
-            </span>{" "}
-            フォロー
-            <span className="ml-4 font-bold text-gray-900">
-              {user.followers_count}
-            </span>{" "}
-            フォロワー
-          </p>
-        </div>
-        <ProfileFeed initialYweets={yweets} />
-      </div>
+      <ProfileHeader user={user} initialFollowing={isFollowing} />
+      <ProfileFeed initialYweets={yweets} />
     </Timeline>
   );
 }

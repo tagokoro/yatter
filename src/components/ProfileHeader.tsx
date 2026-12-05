@@ -15,6 +15,7 @@ type ProfileHeaderProps = {
 export function ProfileHeader({ user, initialFollowing }: ProfileHeaderProps) {
   const { user: loginUser } = useAuth();
   const [followersCount, setFollowersCount] = useState(user.followers_count);
+
   const [isOpen, setIsOpen] = useState(false);
   const isLoginUser = loginUser && loginUser.username === user.username;
   function handleFollowChange(following: boolean) {
